@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Participación en Eventos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --card: #161616;
+      --border: #2a2a2a;
+      --accent: #f9c923;
+      --accent2: #ff6b35;
+      --accent3: #00e5a0;
+      --text: #f0f0f0;
+      --muted: #666;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 50px 40px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(249,201,35,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -60px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-left h1 {
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .header-left h1 .line1 { color: var(--text); }
+    .header-left h1 .line2 { color: var(--accent); }
+
+    .header-left p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      font-weight: 400;
+    }
+
+    .header-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-badge span {
+      width: 8px; height: 8px;
+      background: var(--accent3);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .stat:hover { border-color: var(--accent); }
+
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .stat:nth-child(1)::before { background: var(--accent); }
+    .stat:nth-child(2)::before { background: var(--accent2); }
+    .stat:nth-child(3)::before { background: var(--accent3); }
+    .stat:nth-child(4)::before { background: #a78bfa; }
+
+    .stat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 2rem; font-weight: 800; margin-top: 4px; }
+    .stat:nth-child(1) .stat-value { color: var(--accent); }
+    .stat:nth-child(2) .stat-value { color: var(--accent2); }
+    .stat:nth-child(3) .stat-value { color: var(--accent3); }
+    .stat:nth-child(4) .stat-value { color: #a78bfa; }
+
+    /* MAIN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: sticky;
+      top: 24px;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 20px 24px;
+    }
+
+    .form-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0a0a0a;
+      letter-spacing: -0.3px;
+    }
+
+    .form-header p {
+      font-size: 0.78rem;
+      color: rgba(0,0,0,0.6);
+      margin-top: 3px;
+    }
+
+    .form-body { padding: 24px; }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    select option { background: var(--surface); }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .btn-save {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      border: none;
+      border-radius: 9px;
+      color: #0a0a0a;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-save:hover { background: #e6b800; transform: translateY(-1px); }
+    .btn-save:active { transform: translateY(0); }
+    .btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      display: none;
+    }
+    .msg.success { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3); color: var(--accent3); display: block; }
+    .msg.error   { background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); color: var(--accent2); display: block; }
+
+    /* TABLE SECTION */
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .table-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-refresh {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-refresh:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* CARDS GRID */
+    #cardsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card-id {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: monospace;
+      margin-bottom: 10px;
+    }
+
+    .card-nombre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-evento {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .chip-cat  { background: rgba(249,201,35,0.12); border: 1px solid rgba(249,201,35,0.25); color: var(--accent); }
+    .chip-resp { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.25); color: var(--accent2); }
+    .chip-obs  { background: rgba(0,229,160,0.12); border: 1px solid rgba(0,229,160,0.25); color: var(--accent3); }
+
+    .card-fecha {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .count-chip {
+      background: rgba(249,201,35,0.1);
+      border: 1px solid rgba(249,201,35,0.2);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .form-card { position: static; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .header-left h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>
+        <div class="line1">CONTROL DE</div>
+        <div class="line2">EVENTOS 🏆</div>
+      </h1>
+      <p>Participación en eventos escolares — Patricio Gomez Luis Fernando</p>
+    </div>
+    <div class="header-badge">
+      <span></span> Sistema en línea
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon">📋</div>
+      <div class="stat-label">Total registros</div>
+      <div class="stat-value" id="statCount">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-label">Eventos distintos</div>
+      <div class="stat-value" id="statEventos">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🗂️</div>
+      <div class="stat-label">Categorías</div>
+      <div class="stat-value" id="statCats">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">👤</div>
+      <div class="stat-label">Responsables</div>
+      <div class="stat-value" id="statResps">—</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+      <div class="form-header">
+        <h2>➕ Nuevo Registro</h2>
+        <p>Captura una nueva participación</p>
+      </div>
+      <div class="form-body">
+
+        <div class="field">
+          <label>Nombre del Participante</label>
+          <input type="text" id="nombre" placeholder="Nombre completo"/>
+        </div>
+
+        <div class="field">
+          <label>Evento</label>
+          <input type="text" id="evento" placeholder="Ej. Feria de Ciencias"/>
+        </div>
+
+        <div class="field">
+          <label>Categoría</label>
+          <select id="categoria">
+            <option value="">— Selecciona —</option>
+            <option>Académico</option>
+            <option>Deportes</option>
+            <option>Cultural</option>
+            <option>Tecnología</option>
+            <option>Arte</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Responsable</label>
+          <input type="text" id="responsable" placeholder="Nombre del responsable"/>
+        </div>
+
+        <div class="field">
+          <label>Observaciones</label>
+          <textarea id="observaciones" placeholder="Resultado, lugar obtenido, etc."></textarea>
+        </div>
+
+        <button class="btn-save" id="btnGuardar" onclick="guardar()">REGISTRAR PARTICIPACIÓN</button>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="table-section">
+      <div class="table-header">
+        <h2>Participaciones <span class="count-chip" id="count">—</span></h2>
+        <button class="btn-refresh" onclick="cargarDatos()">↻ Actualizar</button>
+      </div>
+
+      <div class="loading" id="loading">
+        <span class="spinner"></span> Cargando registros...
+      </div>
+      <div id="cardsGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const URL_BASE = 'https://wumyztdubqrpwldzwoll.supabase.co/rest/v1/participacion_eventos';
+  const KEY = 'sb_publishable_oLOHWeAvNnJLfs6hchsjGA_I9dUJfUY';
+  const HEADERS = {
+    'apikey': KEY,
+    'Authorization': 'Bearer ' + KEY,
+    'Content-Type': 'application/json'
+  };
+
+  function fecha(str) {
+    if (!str) return '—';
+    const d = new Date(str);
+    return d.toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'});
+  }
+
+  async function cargarDatos() {
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('cardsGrid').innerHTML = '';
+
+    try {
+      const res  = await fetch(URL_BASE + '?order=id.desc', { headers: HEADERS });
+      const data = await res.json();
+
+      const eventos  = new Set();
+      const cats     = new Set();
+      const resps    = new Set();
+
+      let html = '';
+      data.forEach(r => {
+        if (r.evento)      eventos.add(r.evento);
+        if (r.categoria)   cats.add(r.categoria);
+        if (r.responsable) resps.add(r.responsable);
+
+        html += `
+          <div class="event-card">
+            <div class="card-id">#${r.id}</div>
+            <div class="card-nombre">${r.nombre}</div>
+            <div class="card-evento">🏆 ${r.evento}</div>
+            <div class="card-meta">
+              ${r.categoria    ? `<span class="chip chip-cat">📂 ${r.categoria}</span>` : ''}
+              ${r.responsable  ? `<span class="chip chip-resp">👤 ${r.responsable}</span>` : ''}
+              ${r.observaciones? `<span class="chip chip-obs">💬 ${r.observaciones}</span>` : ''}
+            </div>
+            <div class="card-fecha">📅 ${fecha(r.fecha_registro)}</div>
+          </div>`;
+      });
+
+      document.getElementById('cardsGrid').innerHTML = html || '<p style="color:var(--muted);padding:20px">Sin registros aún.</p>';
+      document.getElementById('count').textContent      = data.length + ' registros';
+      document.getElementById('statCount').textContent  = data.length;
+      document.getElementById('statEventos').textContent= eventos.size;
+      document.getElementById('statCats').textContent   = cats.size;
+      document.getElementById('statResps').textContent  = resps.size;
+      document.getElementById('loading').style.display  = 'none';
+
+    } catch(e) {
+      document.getElementById('loading').innerHTML = '⚠️ Error al cargar los datos.';
+    }
+  }
+
+  async function guardar() {
+    const nombre       = document.getElementById('nombre').value.trim();
+    const evento       = document.getElementById('evento').value.trim();
+    const categoria    = document.getElementById('categoria').value;
+    const responsable  = document.getElementById('responsable').value.trim();
+    const observaciones= document.getElementById('observaciones').value.trim();
+    const msg          = document.getElementById('msg');
+    const btn          = document.getElementById('btnGuardar');
+
+    msg.className = 'msg';
+    msg.style.display = 'none';
+
+    if (!nombre || !evento) {
+      msg.textContent = '⚠️ Nombre y evento son obligatorios.';
+      msg.className = 'msg error';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'GUARDANDO...';
+
+    try {
+      const res = await fetch(URL_BASE, {
+        method: 'POST',
+        headers: { ...HEADERS, 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ nombre, evento, categoria, responsable, observaciones })
+      });
+
+      if (res.status === 201 || res.ok) {
+        msg.textContent = '✅ Participación registrada correctamente.';
+        msg.className = 'msg success';
+        document.getElementById('nombre').value        = '';
+        document.getElementById('evento').value        = '';
+        document.getElementById('categoria').value     = '';
+        document.getElementById('responsable').value   = '';
+        document.getElementById('observaciones').value = '';
+        cargarDatos();
+      } else {
+        const err = await res.json();
+        msg.textContent = '❌ Error: ' + (err.message || 'No se pudo guardar.');
+        msg.className = 'msg error';
+      }
+    } catch(e) {
+      msg.textContent = '❌ Error de conexión con la base de datos.';
+      msg.className = 'msg error';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'REGISTRAR PARTICIPACIÓN';
+  }
+
+  cargarDatos();
+</script>
+</body>
+</html>
